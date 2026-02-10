@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0"
+             xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+             http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+    <!--
+        Actian NoSQL JPA konfiguracio.
+
+        MEGJEGYZES: Ez a konfiguracio az Actian NoSQL JPA 4 SDK-t igenyel.
+        A provider es a connection properyek az Actian JPA specifikusak.
+    -->
+    <persistence-unit name="actian-nosql" transaction-type="RESOURCE_LOCAL">
+        <!-- Actian NoSQL JPA Provider -->
+        <provider>com.versant.jpa.VersantPersistenceProvider</provider>
+
+        <!-- Managed classes -->
+        <class>hu.study.actian.model.Person</class>
+        <class>hu.study.actian.model.Address</class>
+        <class>hu.study.actian.model.Project</class>
+
+        <properties>
+            <!-- Actian NoSQL connection -->
+            <property name="versant.connectionURL" value="pilotdb@localhost"/>
+
+            <!-- Session pool settings -->
+            <property name="versant.sessionPool.minSize" value="1"/>
+            <property name="versant.sessionPool.maxSize" value="10"/>
+
+            <!-- Logging -->
+            <property name="versant.logging.level" value="INFO"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

@@ -1,0 +1,22 @@
+# Build
+build/
+.gradle/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Actian SDK JARs (must be obtained from Actian ESD)
+libs/*.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

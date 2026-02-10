@@ -1,0 +1,80 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'hu.study.actian'
+version = '1.0-SNAPSHOT'
+sourceCompatibility = '11'
+targetCompatibility = '11'
+
+repositories {
+    mavenCentral()
+    // Actian JVI/JPA JAR-ok nem Maven Central-ban vannak,
+    // hanem az Actian ESD-rol kell letolteni es a libs/ mappaba masolni
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    // === Actian NoSQL SDK JAR-ok ===
+    // Ezeket manuálisan kell beszerezni az Actian ESD portalrol:
+    // https://esd.actian.com/product/Versant_Object_Database
+    //
+    // A kovetkezo JAR fajlokat kell a libs/ konyvtarba masolni:
+    //   - vodjvi.jar      (JVI - Java Versant Interface)
+    //   - vodjpa.jar      (JPA provider) - opcionalis, csak JPA peldakhoz
+    //   - vodutil.jar     (Utility classes)
+    //
+    // Pelda: implementation files('libs/vodjvi.jar')
+
+    // JVI - Java Versant Interface (a fo API)
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    // JPA API (szabvanyos interfesz)
+    implementation 'javax.persistence:javax.persistence-api:2.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    implementation 'org.slf4j:slf4j-simple:1.7.36'
+}
+
+application {
+    mainClass = 'hu.study.actian.Main'
+}
+
+// Kulonbozo futtatasi modok
+tasks.register('runCrud', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'hu.study.actian.Main'
+    args = ['crud']
+    description = 'JVI CRUD peldak futtatasa'
+}
+
+tasks.register('runQuery', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'hu.study.actian.Main'
+    args = ['query']
+    description = 'VQL Query peldak futtatasa'
+}
+
+tasks.register('runRelationship', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'hu.study.actian.Main'
+    args = ['relationship']
+    description = 'Relationship peldak futtatasa'
+}
+
+tasks.register('runJpa', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'hu.study.actian.Main'
+    args = ['jpa']
+    description = 'JPA peldak futtatasa'
+}
+
+// Java compiler warnings
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+}

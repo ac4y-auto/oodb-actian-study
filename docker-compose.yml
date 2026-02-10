@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  actian-nosql:
+    image: actian/nsql:10.2
+    container_name: actian-nosql-pilot
+    hostname: actian-nosql
+    ports:
+      # Versant default port
+      - "5019:5019"
+    volumes:
+      # Persist database files across restarts
+      - actian-data:/opt/Versant/db
+      # Initialization scripts
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    environment:
+      # Database name for the pilot
+      - VERSANT_DB=pilotdb
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "oscp -s localhost -p status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  actian-data:
+    driver: local
